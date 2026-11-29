@@ -53,9 +53,9 @@ app.put("/lesson/:_id", async function (request, response) {
 });
 //Post route for orders
 app.post("/orders", async function (request, response) {
-    const { order , cart } = request.body;
+    const { order , cart , spaces} = request.body;
     let collection = await db.collection("orders");
-    let result = await collection.insertOne({ order, cart });
+    let result = await collection.insertOne({ order, cart, spaces});
     response.send(result);
 });
 //Get orders 
