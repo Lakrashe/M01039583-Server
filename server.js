@@ -35,13 +35,13 @@ async function connectToMongoDB() {
 connectToMongoDB();
 
 //Get route for lessons
-app.get("/lesson", async function (request, response) {
+app.get("/lessons", async function (request, response) {
     let collection = await db.collection("lesson");
     let lesson = await collection.find({}).toArray();
     response.send(lesson);
 });
 //Put route for lessons
-app.put("/lesson/:_id", async function (request, response) {
+app.put("/lessons/:_id", async function (request, response) {
     var body = request.body;
     let collection = await db.collection("lesson");
     let tempid = request.params._id;
