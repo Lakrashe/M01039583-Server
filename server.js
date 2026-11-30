@@ -94,7 +94,7 @@ app.get("/enrolment/:lessonId", async function (request,response) {
         //Incrementing enrolment by getting length of the array of the same id
         enrolment += order.cart.filter(id => id === lessonid).length;
     }
-    response.json({lessonid: lessonId, enrolment : enrolment});
+    response.json({lessonId: lessonId, enrolment : enrolment});
 })
 var publicPath = path.resolve(__dirname, "./img");
 //Send static files from directory to server
