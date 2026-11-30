@@ -86,7 +86,7 @@ app.get("/search", async function(request,response){
 )
 //Get Enrolment
 app.get("/enrolment/:lessonId", async function (request,response) {
-    let lessonid = Number(request.params.lessonId);
+    let lessonId = Number(request.params.lessonId);
     let orders = await db.collection("orders").find({cart : lessonid}).toArray();
     //find how many time the id is in the orders
     let enrolment = 0;
