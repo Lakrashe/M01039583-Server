@@ -76,7 +76,6 @@ app.get("/search", async function(request,response){
             $regexMatch:{
                 input : {$toString : "$availabilty"},
                 regex : searchText,
-                options: "i",
             }
         }}
     ]}
