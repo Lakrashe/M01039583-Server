@@ -84,6 +84,18 @@ app.get("/search", async function(request,response){
     response.json(result);
 } 
 )
+//Get Enrolment
+app.get("/enrolment/:lessonId", async function (request,response) {
+    let lessonid = Number(request.params.lessonId);
+    let orders = await db.collection("orders").find({cart : lessonid}).toArray();
+    //find how many time the id is in the orders
+    let enrolment = 0;
+    for (const order of orders){
+        //Incrementing enrolment by getting length of the array of the same id
+        enrolment += order.cart.filter(id => id === lessonid).length;
+    }
+    response.json({lessonid: lessonId, enrolment : enrolment});
+})
 var publicPath = path.resolve(__dirname, "./img");
 //Send static files from directory to server
 app.use("/images", express.static(publicPath));
