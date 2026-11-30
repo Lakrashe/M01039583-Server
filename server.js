@@ -71,7 +71,13 @@ app.get("/search", async function(request,response){
     const filter = {$or: [
         {subject : {$regex: searchText, $options: "i"}},
         {location : {$regex: searchText, $options: "i"}},
-        {price : {$regex: searchText, $options: "i"}},
+        {$expr : {
+           $regexMatch:{
+            input : {$toString : "$price"},
+            regex : searchText,
+           }
+        },
+        },
         {$expr : {
             $regexMatch:{
                 input : {$toString : "$availabilty"},
