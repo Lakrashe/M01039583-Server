@@ -63,7 +63,28 @@ app.get("/orders", async function (request, response) {
     let collection = await db.collection("orders");
     let orders = await collection.find({}).toArray();
     response.send(orders);
-})
+});
+//Get search
+app.get("/search", async function(request,response){
+    const searchText = request.query.q;
+    //filter to find anything in the db that match with the search
+    const filter = {$or: [
+        {subject : {$regex: searchText, $options: "i"}},
+        {location : {$regex: searchText, $options: "i"}},
+        {price : {$regex: searchText, $options: "i"}},
+        {$expr : {
+            $regexMatch:{
+                input : {$toString : "$availabilty"},
+                regex : searchText,
+                options: "i",
+            }
+        }}
+    ]}
+    //Using the filter to find the matched result in the db
+    const result = await db.collection("lesson").find(filter).toArray();
+    response.json(result);
+} 
+)
 var publicPath = path.resolve(__dirname, "./img");
 //Send static files from directory to server
 app.use("/images", express.static(publicPath));
