@@ -87,12 +87,12 @@ app.get("/search", async function(request,response){
 //Get Enrolment
 app.get("/enrolment/:lessonId", async function (request,response) {
     let lessonId = Number(request.params.lessonId);
-    let orders = await db.collection("orders").find({cart : lessonid}).toArray();
+    let orders = await db.collection("orders").find({cart : lessonId}).toArray();
     //find how many time the id is in the orders
     let enrolment = 0;
     for (const order of orders){
         //Incrementing enrolment by getting length of the array of the same id
-        enrolment += order.cart.filter(id => id === lessonid).length;
+        enrolment += order.cart.filter(id => id === lessonId).length;
     }
     response.json({lessonId: lessonId, enrolment : enrolment});
 })
